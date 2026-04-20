@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВНЖ Испании — Получение карты резидента под ключ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Применяем новый шрифт ко всему сайту */
+        body { font-family: 'Montserrat', sans-serif; }
+        
+        /* КРИТИЧЕСКАЯ СТРОЧКА: Скрываем неактивные шаги квиза и табы */
+        .hidden-step { display: none; }
+        
+        /* Скрываем скроллбар для ленты отзывов, но оставляем прокрутку */
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+   <nav class="bg-white px-6 py-5 flex justify-between items-center max-w-[1400px] mx-auto text-sm border-b border-slate-100">
+        <div class="text-2xl font-bold text-slate-900 tracking-tight">Человек<span class="text-blue-600">Мира</span></div>
+
+        <div class="hidden lg:flex items-center gap-8 text-slate-800 font-medium">
+            <a href="#" class="hover:text-blue-600 transition">О нас</a>
+            <a href="#quiz" class="hover:text-blue-600 transition">Подобрать ВНЖ</a>
+            <a href="#reviews" class="hover:text-blue-600 transition">Отзывы</a>
+            <a href="#" class="hover:text-blue-600 transition">Контакты</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-5">
+            <span onclick="document.getElementById('quiz').scrollIntoView({behavior: 'smooth'})" class="font-medium text-slate-900 hover:text-blue-600 cursor-pointer transition">Оформить заявку &rarr;</span>
+            <div class="flex gap-2 items-center">
+                <a href="#" class="w-7 h-7 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-[10px] font-bold hover:bg-blue-200 transition">TG</a>
+                <a href="#" class="w-7 h-7 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-[10px] font-bold hover:bg-green-200 transition">WA</a>
+            </div>
+            <a href="tel:+74950000000" class="font-bold text-blue-600 hover:text-blue-800 transition text-base">+7 (495) 000-00-00</a>
+        </div>
+        
+        <div class="md:hidden text-slate-600 text-2xl">☰</div>
+    </nav>
+
+    <header class="bg-[#f7f8fa] pt-20 pb-28 px-6 text-center relative overflow-hidden">
+        <div class="max-w-5xl mx-auto relative z-10">
+           <h1 class="text-3xl md:text-[44px] font-extrabold text-slate-900 leading-[1.2] mb-8 tracking-tight">
+                ВНЖ в Испании <br class="hidden md:block">
+                <span class="text-blue-600">без налогов и проживания</span> <br>
+                с гарантией получения
+            </h1>
+
+            <div class="bg-white rounded-2xl md:rounded-full py-5 px-6 md:px-10 flex flex-col md:flex-row justify-between items-center gap-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] mb-12 max-w-4xl mx-auto border border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-6 h-4 bg-blue-600 rounded-[2px] flex items-center justify-center text-[10px] text-white font-bold">ES</div>
+                    <span class="text-slate-800 font-medium">Подача из Испании (без визы D)</span>
+                </div>
+                <div class="hidden md:block w-px h-6 bg-slate-200"></div>
+                <div class="flex items-center gap-3">
+                    <span class="text-blue-600 text-lg">⏱</span>
+                    <span class="text-slate-800 font-medium">ВНЖ сразу на 3 года</span>
+                </div>
+                <div class="hidden md:block w-px h-6 bg-slate-200"></div>
+                <div class="flex items-center gap-3">
+                    <span class="text-blue-600 text-lg">📢</span>
+                    <span class="text-slate-800 font-medium">Одобряем 98% кейсов</span>
+                </div>
+            </div>
+
+            <button onclick="document.getElementById('quiz').scrollIntoView({behavior: 'smooth'})" class="bg-[#1c3fdb] hover:bg-blue-800 text-white px-10 py-4 rounded font-medium transition flex items-center gap-3 mx-auto shadow-lg shadow-blue-600/20">
+                Получить консультацию <span class="text-xl font-light">&rarr;</span>
+            </button>
+        </div>
+        
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-[800px] h-[300px] bg-slate-200/50 blur-[100px] rounded-full z-0"></div>
+    </header>
+
+    <section id="quiz" class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4">Чтобы узнать какая программа ВНЖ вам подходит, ответьте на 3 вопроса</h2>
+            
+            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-xl mt-10 text-left relative min-h-[400px]">
+                
+                <div class="w-full bg-slate-100 h-2 mb-8 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-blue-600 h-2 transition-all duration-300 w-1/4"></div>
+                </div>
+
+                <div id="step-1" class="quiz-step">
+                    <h3 class="text-2xl font-bold mb-6">Сколько человек получают ВНЖ?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="people" class="w-5 h-5 text-blue-600 mr-3" value="1">
+                            <span class="text-lg">Я один (одна)</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="people" class="w-5 h-5 text-blue-600 mr-3" value="2-4">
+                            <span class="text-lg">Семья 2-4 человека</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="people" class="w-5 h-5 text-blue-600 mr-3" value="5+">
+                            <span class="text-lg">Больше 4х человек</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="step-2" class="quiz-step hidden-step">
+                    <h3 class="text-2xl font-bold mb-6">Ваша визовая история?</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="visa" class="w-5 h-5 text-blue-600 mr-3" value="active">
+                            <span class="text-lg">Бываю в Европе, есть действующий шенген</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="visa" class="w-5 h-5 text-blue-600 mr-3" value="expired">
+                            <span class="text-lg">Шенген закончился, просрочек не было</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="visa" class="w-5 h-5 text-blue-600 mr-3" value="refusals">
+                            <span class="text-lg">Были просрочки или отказы в шенгенской визе</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="visa" class="w-5 h-5 text-blue-600 mr-3" value="none">
+                            <span class="text-lg">Ни разу не было шенгенской визы</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="step-3" class="quiz-step hidden-step">
+                    <h3 class="text-2xl font-bold mb-6">Пожелания по срокам получения ВНЖ</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="timing" class="w-5 h-5 text-blue-600 mr-3" value="urgent">
+                            <span class="text-lg">Нужно было еще вчера</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="timing" class="w-5 h-5 text-blue-600 mr-3" value="medium">
+                            <span class="text-lg">В течение 4-6 месяцев</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="timing" class="w-5 h-5 text-blue-600 mr-3" value="year">
+                            <span class="text-lg">В течение года</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="timing" class="w-5 h-5 text-blue-600 mr-3" value="just_looking">
+                            <span class="text-lg">Просто интересуюсь</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="step-4" class="quiz-step hidden-step">
+                    <h3 class="text-2xl font-bold mb-2">Оставьте контактные данные для бесплатной консультации</h3>
+                    <p class="text-slate-600 mb-6">Чтобы узнать программу ВНЖ, которая вам подходит, оставьте свои контакты</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-slate-500 mb-1">Ваше Имя</label>
+                            <input type="text" id="user-name" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Имя">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-500 mb-1">Ваш телефон</label>
+                            <input type="tel" id="user-phone" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="+7 (999) 000-00-00">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="step-success" class="quiz-step hidden-step text-center py-10">
+                    <div class="text-green-500 text-6xl mb-4">✓</div>
+                    <h3 class="text-2xl font-bold mb-2">Данные успешно отправлены!</h3>
+                    <p class="text-slate-600">Наш эксперт свяжется с вами в ближайшее время для разбора вашей ситуации.</p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center" id="quiz-nav">
+                    <div class="text-slate-400 text-sm">Шаг: <span id="current-step-text">1</span>/4</div>
+                    <div class="flex gap-3">
+                        <button onclick="prevStep()" id="btn-prev" class="hidden px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 transition">← Назад</button>
+                        <button onclick="nextStep()" id="btn-next" class="bg-blue-600 text-white px-8 py-2 rounded-lg font-semibold hover:bg-blue-700 transition shadow-md shadow-blue-500/20">Далее →</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+<section class="py-24 bg-[#f7f8fa]">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-12 text-center text-slate-900 tracking-tight">6 поводов получить ВНЖ в Европе с нами:</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-[2rem] p-8 md:p-10 shadow-sm md:col-span-2 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between group hover:shadow-md transition">
+                    <div class="relative z-10 md:max-w-[60%] mb-8 md:mb-0">
+                        <h3 class="text-2xl font-extrabold mb-4 text-slate-900">Выход на паспорт ЕС</h3>
+                        <p class="text-slate-600 font-medium leading-relaxed">Вы станете гражданином Евросоюза на легальных основаниях, сохранив текущий паспорт</p>
+                    </div>
+                    <div class="relative w-full md:w-auto flex justify-end">
+                        <div class="w-28 h-28 bg-blue-50 rounded-full flex items-center justify-center border-[8px] border-white shadow-inner group-hover:scale-110 transition duration-500">
+                            <span class="text-5xl">🇪🇺</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[2rem] p-8 shadow-sm md:col-span-1 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-extrabold mb-3 text-slate-900">Сразу на всю семью</h3>
+                        <p class="text-slate-600 font-medium text-sm leading-relaxed">ВНЖ можно получить сразу на всю семью, включая гражданский брак</p>
+                    </div>
+                    <div class="mt-6 text-4xl">👨‍👩‍👧‍👦</div>
+                </div>
+
+                <div class="bg-white rounded-[2rem] p-8 shadow-sm md:col-span-1 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-extrabold mb-3 text-slate-900">Быстрое одобрение</h3>
+                        <p class="text-slate-600 font-medium text-sm leading-relaxed">Самое быстрое одобрение Европейского ВНЖ и сразу на 3 года</p>
+                    </div>
+                    <div class="mt-6 text-4xl">⚡</div>
+                </div>
+
+                <div class="bg-white rounded-[2rem] p-8 shadow-sm md:col-span-1 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-extrabold mb-3 text-slate-900">Подготовка документов</h3>
+                        <p class="text-slate-600 font-medium text-sm leading-relaxed">Нужен только 1 документ - загранпаспорт, остальное мы берем на себя</p>
+                    </div>
+                    <div class="mt-6 text-4xl">📁</div>
+                </div>
+
+                <div class="bg-white rounded-[2rem] p-8 shadow-sm md:col-span-1 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-extrabold mb-3 text-slate-900">Легальные основания</h3>
+                        <p class="text-slate-600 font-medium text-sm leading-relaxed">Вы лишены рисков, потому что мы используем только законные методы</p>
+                    </div>
+                    <div class="mt-6 text-4xl">⚖️</div>
+                </div>
+
+                <div class="bg-white rounded-[2rem] p-8 md:p-10 shadow-sm md:col-span-3 hover:shadow-md transition flex flex-col md:flex-row items-center justify-between relative overflow-hidden group">
+                    <div class="relative z-10 md:max-w-[70%]">
+                        <h3 class="text-2xl font-extrabold mb-4 text-slate-900">Консьерж сервис</h3>
+                        <p class="text-slate-600 font-medium leading-relaxed">Максимально упрощаем процедуру получения ВНЖ и сопровождаем лично на каждом этапе, решая все бумажные и бытовые вопросы.</p>
+                    </div>
+                    <div class="absolute right-[-20px] bottom-[-30px] opacity-20 group-hover:opacity-100 transition duration-500 transform group-hover:-translate-y-4 group-hover:-rotate-12 pointer-events-none">
+                        <span class="text-[140px]">🤝</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-green-100 shadow-sm">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="bg-green-100 text-green-600 w-10 h-10 flex items-center justify-center rounded-full">✓</span>
+                        Кому подойдет ВНЖ Испании
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-500 mt-1">•</span>
+                            <span class="text-slate-700">Работаете удаленно на компанию вне Испании или имеете пассивный доход</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-500 mt-1">•</span>
+                            <span class="text-slate-700">Хотите перевезти семью (супругов и детей) по одной заявке</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-500 mt-1">•</span>
+                            <span class="text-slate-700">Рассматриваете ВНЖ как вдумчивую долгосрочную стратегию</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-red-100 shadow-sm">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="bg-red-100 text-red-500 w-10 h-10 flex items-center justify-center rounded-full">✕</span>
+                        Кому НЕ подойдет
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400 mt-1">•</span>
+                            <span class="text-slate-700">Ищете быстрый путь к паспорту ЕС (в Испании гражданство получают через 10 лет)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400 mt-1">•</span>
+                            <span class="text-slate-700">Был серьезный отказ в визе или есть непогашенные судимости</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400 mt-1">•</span>
+                            <span class="text-slate-700">Горизонт планирования переезда всего 1-2 года</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Подберем программу под ваш сценарий</h2>
+                <p class="text-lg text-slate-600">Три основных легальных пути получения ВНЖ Испании в 2026 году</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+                <button onclick="switchTab('nomad')" id="tab-nomad" class="tab-btn active px-8 py-3 rounded-full font-semibold border-2 border-blue-600 bg-blue-600 text-white transition">Цифровой кочевник</button>
+                <button onclick="switchTab('renta')" id="tab-renta" class="tab-btn px-8 py-3 rounded-full font-semibold border-2 border-slate-200 text-slate-600 hover:border-blue-400 transition">Без права на работу</button>
+                <button onclick="switchTab('startup')" id="tab-startup" class="tab-btn px-8 py-3 rounded-full font-semibold border-2 border-slate-200 text-slate-600 hover:border-blue-400 transition">Стартап-виза</button>
+            </div>
+
+            <div class="bg-slate-50 rounded-3xl p-8 md:p-12 border border-slate-200 shadow-sm min-h-[300px]">
+                
+                <div id="content-nomad" class="tab-content">
+                    <h3 class="text-2xl font-bold mb-4">Digital Nomad (Цифровой кочевник)</h3>
+                    <p class="text-slate-700 mb-6">Идеально для удаленщиков, фрилансеров и ИП, работающих на компании за пределами Испании.</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                            <div class="text-sm text-slate-500 mb-1">Требования к доходу</div>
+                            <div class="text-xl font-bold text-blue-600">от ~2 600 € / мес</div>
+                            <div class="text-sm text-slate-500 mt-2">На главного заявителя. Доход должен быть подтвержден официально.</div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                            <div class="text-sm text-slate-500 mb-1">Главный плюс</div>
+                            <div class="text-xl font-bold text-slate-800">ВНЖ сразу на 3 года</div>
+                            <div class="text-sm text-slate-500 mt-2">При подаче документов непосредственно на территории Испании.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content-renta" class="tab-content hidden-step">
+                    <h3 class="text-2xl font-bold mb-4">No Lucrativa (Финансово независимые)</h3>
+                    <p class="text-slate-700 mb-6">Для тех, у кого есть стабильный пассивный доход (аренда, дивиденды) или крупные накопления.</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                            <div class="text-sm text-slate-500 mb-1">Требования к счету</div>
+                            <div class="text-xl font-bold text-blue-600">от ~28 000 €</div>
+                            <div class="text-sm text-slate-500 mt-2">Сумма на счете в испанском или зарубежном банке на 1 год.</div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                            <div class="text-sm text-slate-500 mb-1">Особенность</div>
+                            <div class="text-xl font-bold text-slate-800">Без права работы в ЕС</div>
+                            <div class="text-sm text-slate-500 mt-2">Нельзя вести трудовую деятельность на территории Испании.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content-startup" class="tab-content hidden-step">
+                    <h3 class="text-2xl font-bold mb-4">Стартап-виза</h3>
+                    <p class="text-slate-700 mb-6">Для предпринимателей с инновационной бизнес-идеей, полезной для экономики Испании.</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                            <div class="text-sm text-slate-500 mb-1">Ключевое требование</div>
+                            <div class="text-xl font-bold text-blue-600">Бизнес-план</div>
+                            <div class="text-sm text-slate-500 mt-2">Одобрение проекта профильным министерством (ENISA).</div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                            <div class="text-sm text-slate-500 mb-1">Преимущество</div>
+                            <div class="text-xl font-bold text-slate-800">Минимум инвестиций</div>
+                            <div class="text-sm text-slate-500 mt-2">Не требует вливания сотен тысяч евро на старте, важна сама идея.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="mt-12 text-center">
+                <button onclick="document.getElementById('quiz').scrollIntoView({behavior: 'smooth'})" class="bg-[#1c3fdb] hover:bg-blue-800 text-white px-10 py-4 rounded-xl font-medium transition shadow-lg shadow-blue-600/20 inline-flex items-center gap-3 group">
+                    Получить консультацию <span class="group-hover:translate-x-1 transition">&rarr;</span>
+                </button>
+            </div>
+    </section>
+<section class="py-24 bg-[#f7f8fa] overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-slate-900">Паспорт ЕС <span class="text-blue-600">через 10 лет</span></h2>
+            
+            <div class="flex flex-col lg:flex-row items-center gap-6">
+                <div class="flex flex-col gap-4 w-full lg:w-1/3 h-full">
+                    <div class="bg-blue-600 text-white p-6 rounded-3xl h-[180px] relative overflow-hidden flex flex-col justify-end shadow-md">
+                        <span class="font-bold text-xl relative z-10 leading-tight">Персональное<br>сопровождение</span>
+                        <div class="absolute top-4 right-4 text-4xl opacity-50">🦆</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 h-[180px] flex flex-col justify-end shadow-sm">
+                        <span class="font-bold text-xl text-slate-800 leading-tight">Легальные<br>основания</span>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/3 flex justify-center py-8">
+                    <div class="w-56 h-[320px] bg-blue-700 rounded-lg shadow-2xl border border-blue-500 flex flex-col items-center justify-center text-white transform rotate-[-3deg] hover:rotate-0 transition duration-500 cursor-pointer">
+                        <span class="text-[10px] uppercase tracking-[0.3em] mb-6 opacity-80">European Union</span>
+                        <div class="w-16 h-16 border border-dashed border-white/50 rounded-full flex items-center justify-center mb-6">
+                            <span class="text-2xl">★</span>
+                        </div>
+                        <span class="font-bold tracking-widest text-lg">PASSPORT</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 w-full lg:w-1/3">
+                    <div class="bg-white p-5 rounded-3xl border border-slate-100 aspect-square flex flex-col justify-end shadow-sm relative">
+                        <span class="text-4xl absolute top-4 right-4">🧳</span>
+                        <span class="text-sm font-semibold leading-tight">1 Поездка<br>в Европу</span>
+                    </div>
+                    <div class="bg-blue-50 p-5 rounded-3xl border border-blue-100 aspect-square flex flex-col justify-end shadow-sm relative">
+                        <span class="text-4xl absolute top-4 right-4">📁</span>
+                        <span class="text-sm font-semibold leading-tight text-blue-900">Документы<br>под ключ</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-slate-100 aspect-square flex flex-col justify-end shadow-sm relative">
+                        <span class="text-4xl absolute top-4 right-4">🪑</span>
+                        <span class="text-sm font-semibold leading-tight">Первоклассный<br>сервис</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-slate-100 aspect-square flex flex-col justify-end shadow-sm relative">
+                        <span class="text-4xl absolute top-4 right-4">🤝</span>
+                        <span class="text-sm font-semibold leading-tight">Сразу<br>на всю семью</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">Прозрачный план действий</h2>
+            
+            <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-700 before:to-transparent">
+                
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-blue-500 text-slate-900 font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-lg z-10">1</div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h4 class="font-bold text-xl mb-2">Аудит и стратегия</h4>
+                        <p class="text-slate-400 text-sm">Оцениваем вашу ситуацию, выбираем оптимальную программу и составляем список документов.</p>
+                    </div>
+                </div>
+
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-slate-700 text-white font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">2</div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h4 class="font-bold text-xl mb-2">Получение NIE и счет</h4>
+                        <p class="text-slate-400 text-sm">Помогаем получить идентификационный номер иностранца и открыть банковский счет удаленно или на месте.</p>
+                    </div>
+                </div>
+
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-slate-700 text-white font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">3</div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h4 class="font-bold text-xl mb-2">Подача документов</h4>
+                        <p class="text-slate-400 text-sm">Делаем присяжные переводы и подаем досье онлайн через министерство (UGE-CE) в Испании.</p>
+                    </div>
+                </div>
+
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-slate-700 text-white font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">4</div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h4 class="font-bold text-xl mb-2">Сдача биометрии и TIE</h4>
+                        <p class="text-slate-400 text-sm">После одобрения сопровождаем вас в полицию Испании для сдачи отпечатков и получения пластиковой карты.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="py-24 bg-[#f7f8fa]">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-12 text-slate-900 tracking-tight">Что вы получаете, <br class="hidden md:block"><span class="text-blue-600">обратившись к нам:</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-100 relative overflow-hidden group hover:shadow-md transition">
+                    <div class="pr-12">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6">Квалифицированные эксперты</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1 font-bold">✓</span>
+                                <span class="text-slate-600 text-sm leading-relaxed">Для получения ВНЖ мы готовим исчерпывающее досье со всеми обоснованиями, чтобы исключить возможность отказа.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1 font-bold">✓</span>
+                                <span class="text-slate-600 text-sm leading-relaxed">Исключаем "доносы" документов и повторные визиты в консульство. Работаем с уважением к вашему времени.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="absolute top-8 right-8 text-4xl text-blue-600 opacity-80">👨‍⚖️</div>
+                </div>
+
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-100 relative overflow-hidden group hover:shadow-md transition">
+                    <div class="pr-12">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6">Финансовая ответственность</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1 font-bold">✓</span>
+                                <span class="text-slate-600 text-sm leading-relaxed">Предварительный анализ задачи и документов клиента позволяет гарантировать получение ВНЖ.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1 font-bold">✓</span>
+                                <span class="text-slate-600 text-sm leading-relaxed">Мы не работаем со всеми подряд, но если берем в работу запрос, то доводим до результата. Гарантии зафиксированы в договоре.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="absolute top-8 right-8 text-4xl text-blue-600 opacity-80">🛡️</div>
+                </div>
+
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-100 relative overflow-hidden group hover:shadow-md transition">
+                    <div class="pr-12">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6">Сопровождение на каждом этапе</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1 font-bold">✓</span>
+                                <span class="text-slate-600 text-sm leading-relaxed">Вы до деталей знаете свой кейс и состав доказательной базы перед подачей в консульство. Проводим тестовое собеседование.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1 font-bold">✓</span>
+                                <span class="text-slate-600 text-sm leading-relaxed">Встречаем вас на территории Испании и будем рядом, пока вы не возьмете карту ВНЖ в руки.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="absolute top-8 right-8 text-4xl text-blue-600 opacity-80">🤝</div>
+                </div>
+
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-100 relative overflow-hidden group hover:shadow-md transition">
+                    <div class="pr-12">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6">Конфиденциальность и стратегия</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1 font-bold">✓</span>
+                                <span class="text-slate-600 text-sm leading-relaxed">Индивидуальное решение при выборе программы с оптимизацией сроков пребывания и налоговой базы.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-600 mt-1 font-bold">✓</span>
+                                <span class="text-slate-600 text-sm leading-relaxed">Наша команда гарантирует полную безопасность всех ваших данных, обеспечивая защиту ваших интересов.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="absolute top-8 right-8 text-4xl text-blue-600 opacity-80">🔒</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section id="reviews" class="py-24 bg-slate-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Истории успеха наших клиентов</h2>
+                <p class="text-lg text-slate-600">Реальные отзывы и скриншоты одобрений по ВНЖ Испании</p>
+            </div>
+
+            <div class="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory hide-scroll">
+                
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between w-[85vw] md:w-[400px] flex-shrink-0 snap-center">
+                    <div>
+                        <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                            ★★★★★
+                        </div>
+                        <p class="text-slate-700 leading-relaxed mb-6">"Обратились за Nomad визой. Ребята супер профессионалы. Помогли собрать документы за месяц, подали из Барселоны. Одобрение получили через 20 дней! Огромное спасибо команде 'Человек Мира'!"</p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 border-t border-slate-100">
+                        <div class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">АИ</div>
+                        <div>
+                            <div class="font-bold text-slate-800">Алексей И.</div>
+                            <div class="text-sm text-slate-500">Получил ВНЖ на 3 года</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm w-[85vw] md:w-[400px] flex-shrink-0 snap-center">
+                    <div class="aspect-[9/16] bg-slate-100 rounded-2xl flex items-center justify-center border border-slate-200 overflow-hidden relative group">
+                        <span class="text-slate-400 text-sm text-center px-4">Здесь будет скриншот переписки с клиентом</span>
+                        
+                        <div class="absolute inset-0 bg-blue-600/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <span class="text-white font-semibold">Увеличить</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-4 text-center">Скриншот одобрения по программе No Lucrativa</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm w-[85vw] md:w-[400px] flex-shrink-0 snap-center">
+                    <div class="aspect-[9/16] bg-slate-100 rounded-2xl flex items-center justify-center border border-slate-200 overflow-hidden relative group">
+                        <span class="text-slate-400 text-sm text-center px-4">Здесь будет скриншот переписки с клиентом</span>
+                        
+                        <div class="absolute inset-0 bg-blue-600/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <span class="text-white font-semibold">Увеличить</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-4 text-center">Переписка с клиентом после сдачи биометрии</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between w-[85vw] md:w-[400px] flex-shrink-0 snap-center">
+                    <div>
+                        <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                            ★★★★★
+                        </div>
+                        <p class="text-slate-700 leading-relaxed mb-6">"Самое сложное было открыть счет в испанском банке удаленно. Команда справилась с этой задачей блестяще. Все четко, прозрачно, без лишних обещаний. Рекомендую!"</p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 border-t border-slate-100">
+                        <div class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">МН</div>
+                        <div>
+                            <div class="font-bold text-slate-800">Мария Н.</div>
+                            <div class="text-sm text-slate-500">Открыла счет и получила NIE</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Частые вопросы</h2>
+            
+            <div class="space-y-4">
+                <details class="group bg-slate-50 p-6 rounded-3xl cursor-pointer border border-slate-100 transition hover:bg-slate-100">
+                    <summary class="font-bold text-lg list-none flex justify-between items-center text-slate-800 outline-none">
+                        Нужно ли мне отказываться от гражданства РФ?
+                        <span class="text-blue-600 text-2xl group-open:rotate-45 transition transform duration-300">+</span>
+                    </summary>
+                    <p class="text-slate-600 mt-4 leading-relaxed pr-8">Нет, Испания позволяет сохранить ваше текущее гражданство на этапе получения ВНЖ. Вопрос об отказе встает только через 10 лет при получении паспорта, но к тому моменту вы можете выбрать подходящую стратегию.</p>
+                </details>
+                <details class="group bg-slate-50 p-6 rounded-3xl cursor-pointer border border-slate-100 transition hover:bg-slate-100">
+                    <summary class="font-bold text-lg list-none flex justify-between items-center text-slate-800 outline-none">
+                        Могу ли я перевезти родителей?
+                        <span class="text-blue-600 text-2xl group-open:rotate-45 transition transform duration-300">+</span>
+                    </summary>
+                    <p class="text-slate-600 mt-4 leading-relaxed pr-8">Да, по большинству программ вы можете присоединить финансово зависимых родителей старше 65 лет к вашей заявке.</p>
+                </details>
+                <details class="group bg-slate-50 p-6 rounded-3xl cursor-pointer border border-slate-100 transition hover:bg-slate-100">
+                    <summary class="font-bold text-lg list-none flex justify-between items-center text-slate-800 outline-none">
+                        Нужно ли постоянно жить в Испании?
+                        <span class="text-blue-600 text-2xl group-open:rotate-45 transition transform duration-300">+</span>
+                    </summary>
+                    <p class="text-slate-600 mt-4 leading-relaxed pr-8">Зависит от программы. Цифровым кочевникам желательно находиться в стране более 183 дней для продления статуса и пути к ПМЖ. Золотая виза (инвестиции) требует всего 7 дней в году.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#f7f8fa]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-white rounded-[40px] p-8 md:p-12 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-slate-100 flex flex-col md:flex-row items-center gap-12 mb-20">
+                <div class="flex-1">
+                    <h2 class="text-3xl md:text-5xl font-extrabold mb-6 leading-tight">Мы всегда<br>на связи!</h2>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">Наши операторы готовы быстро помочь с любым вопросом.<br>Просто напишите нам в бот.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="px-6 py-4 border border-slate-200 rounded-2xl flex items-center gap-3 hover:border-blue-600 hover:shadow-md transition bg-white text-slate-700 font-medium"><span class="w-6 h-6 rounded flex items-center justify-center bg-blue-100 text-blue-600 font-bold text-xs">M</span> Max &rarr;</a>
+                        <a href="#" class="px-6 py-4 border border-slate-200 rounded-2xl flex items-center gap-3 hover:border-green-500 hover:shadow-md transition bg-white text-slate-700 font-medium"><span class="w-6 h-6 rounded flex items-center justify-center bg-green-100 text-green-600 font-bold text-xs">W</span> WhatsApp &rarr;</a>
+                        <a href="#" class="px-6 py-4 border border-slate-200 rounded-2xl flex items-center gap-3 hover:border-sky-500 hover:shadow-md transition bg-white text-slate-700 font-medium"><span class="w-6 h-6 rounded flex items-center justify-center bg-sky-100 text-sky-500 font-bold text-xs">T</span> Telegram &rarr;</a>
+                    </div>
+                </div>
+                <div class="flex-1 w-full min-h-[350px] bg-slate-200 rounded-3xl overflow-hidden relative border border-slate-100">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 bg-slate-100">
+                        <span class="text-4xl mb-2">📸</span>
+                        <span class="font-medium text-sm">Место для фото команды (как у EasyPay)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Адреса наших филиалов и контакты</h2>
+                <p class="text-slate-600 text-lg">Ежедневно с 10.00 до 19.00<br>Наш единый контактный номер:</p>
+                <a href="tel:+74950216271" class="font-extrabold text-2xl md:text-3xl text-slate-900 mt-4 block hover:text-blue-600 transition">+7 495 021 62 71</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center px-4 max-w-5xl mx-auto">
+                <div>
+                    <div class="text-4xl mb-4 drop-shadow-sm">🇷🇺</div>
+                    <h4 class="font-bold text-xl mb-2 text-slate-900">РФ, Москва</h4>
+                    <p class="text-slate-500 font-medium text-sm">Улица Проспект Мира 21,<br>офис 305</p>
+                </div>
+                <div class="md:border-x md:border-slate-200">
+                    <div class="text-4xl mb-4 drop-shadow-sm">🇪🇸</div>
+                    <h4 class="font-bold text-xl mb-2 text-slate-900">Spain, Provincia Barcelona</h4>
+                    <p class="text-slate-500 font-medium text-sm">Passeig Ferrocarril 339</p>
+                </div>
+                <div>
+                    <div class="text-4xl mb-4 drop-shadow-sm">🇵🇹</div>
+                    <h4 class="font-bold text-xl mb-2 text-slate-900">Portugal, Porto, Matosinhos</h4>
+                    <p class="text-slate-500 font-medium text-sm">Rua Alfredo Cunha 151</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-blue-600 rounded-[3rem] p-10 md:p-16 text-center text-white relative overflow-hidden shadow-2xl shadow-blue-500/20">
+                <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+                
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 relative z-10">После консультации у вас будет полная ясность</h2>
+                <p class="text-blue-100 text-lg mb-10 relative z-10 max-w-2xl mx-auto">
+                    Вы получите прозрачный план: как получить ВНЖ Испании без отказа, способы легальной оптимизации налогов и список документов конкретно под вашу ситуацию.
+                </p>
+                
+                <form class="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto relative z-10">
+                    <input type="text" placeholder="Ваше Имя" class="flex-1 p-4 rounded-2xl bg-white/10 border border-white/20 text-white placeholder:text-blue-200 outline-none focus:bg-white/20 transition">
+                    <input type="tel" placeholder="+7 (___) ___-__-__" class="flex-1 p-4 rounded-2xl bg-white/10 border border-white/20 text-white placeholder:text-blue-200 outline-none focus:bg-white/20 transition">
+                    <button type="submit" class="bg-white text-blue-600 px-8 py-4 rounded-2xl font-bold hover:bg-blue-50 transition shadow-lg">Записаться</button>
+                </form>
+                <p class="text-xs text-blue-200 mt-6 relative z-10 italic">Нажимая на кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="text-2xl font-bold mb-6">Человек<span class="text-blue-500">Мира</span></div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Помогаем обрести свободу передвижения и юридическую безопасность в странах Евросоюза.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-6 text-slate-200">Страны</h4>
+                    <ul class="space-y-3 text-slate-400 text-sm">
+                        <li><a href="#" class="hover:text-blue-400 transition">Испания</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Португалия</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Италия</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6 text-slate-200">Информация</h4>
+                    <ul class="space-y-3 text-slate-400 text-sm">
+                        <li><a href="#" class="hover:text-blue-400 transition">О нас</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Отзывы</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Контакты</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6 text-slate-200">Связаться с нами</h4>
+                    <div class="space-y-4">
+                        <a href="tel:+70000000000" class="block text-xl font-semibold hover:text-blue-400 transition">+7 (000) 000-00-00</a>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">TG</a>
+                            <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">WA</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-center text-slate-500 text-xs">
+                <p>© 2026 Человек Мира. Все права защищены. Информация на сайте не является публичной офертой.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function updateUI() {
+            // Скрываем все шаги
+            document.querySelectorAll('.quiz-step').forEach(el => el.classList.add('hidden-step'));
+            
+            if (currentStep <= totalSteps) {
+                // Показываем текущий шаг
+                document.getElementById(`step-${currentStep}`).classList.remove('hidden-step');
+                
+                // Обновляем прогресс бар
+                document.getElementById('progress-bar').style.width = `${(currentStep / totalSteps) * 100}%`;
+                document.getElementById('current-step-text').innerText = currentStep;
+                
+                // Логика кнопок
+                const btnPrev = document.getElementById('btn-prev');
+                const btnNext = document.getElementById('btn-next');
+                
+                btnPrev.style.display = currentStep === 1 ? 'none' : 'block';
+                
+                if (currentStep === totalSteps) {
+                    btnNext.innerText = 'Узнать программу ВНЖ';
+                    btnNext.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                    btnNext.classList.add('bg-green-600', 'hover:bg-green-700', 'shadow-green-500/20');
+                } else {
+                    btnNext.innerText = 'Далее →';
+                    btnNext.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                    btnNext.classList.remove('bg-green-600', 'hover:bg-green-700', 'shadow-green-500/20');
+                }
+            } else {
+                // Показываем экран успеха
+                document.getElementById('step-success').classList.remove('hidden-step');
+                document.getElementById('quiz-nav').style.display = 'none';
+                document.getElementById('progress-bar').style.width = '100%';
+                document.getElementById('progress-bar').classList.add('bg-green-500');
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            } else if (currentStep === totalSteps) {
+                // Здесь будет логика отправки данных (на вебхук или API)
+                // Сейчас мы просто показываем успешный экран
+                currentStep++;
+                updateUI();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        }
+function switchTab(tabId) {
+            // Скрываем все контенты
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden-step'));
+            // Убираем активный стиль со всех кнопок
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('border-blue-600', 'bg-blue-600', 'text-white');
+                el.classList.add('border-slate-200', 'text-slate-600');
+            });
+            
+            // Показываем нужный контент
+            document.getElementById(`content-${tabId}`).classList.remove('hidden-step');
+            // Делаем нужную кнопку активной
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('border-slate-200', 'text-slate-600');
+            activeBtn.classList.add('border-blue-600', 'bg-blue-600', 'text-white');
+        }
+        // Инициализация при загрузке
+        updateUI();
+    </script>
+</body>
+</html>
